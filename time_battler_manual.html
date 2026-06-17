@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Battler 指南書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sumi:#13121a; --sumi2:#1a1822; --washi:#201e2a; --washi2:#262333;
+    --line:#36323f; --line-soft:#2a2733;
+    --ink:#ECE6D8; --ink-soft:#aaa496; --ink-dim:#7c7787;
+    --gold:#C9A227; --gold-soft:#e3cd84;
+    --shu:#E8472B; --ai:#4f8be0; --murasaki:#a274d6; --hagane:#9aa2b6; --sakura:#E98AAE;
+    --rad:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; color:var(--ink); background:var(--sumi);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+    line-height:1.75; font-size:15px;
+    background-image:
+      radial-gradient(1200px 600px at 20% -10%, rgba(232,71,43,.10), transparent 60%),
+      radial-gradient(1000px 500px at 100% 0%, rgba(79,139,224,.10), transparent 55%),
+      radial-gradient(900px 700px at 50% 120%, rgba(201,162,39,.06), transparent 60%);
+    background-attachment:fixed;
+  }
+  .mincho{font-family:"Shippori Mincho B1","Yu Mincho",serif;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+
+  /* ===== Hero ===== */
+  header.hero{position:relative; padding:74px 20px 54px; text-align:center; overflow:hidden;}
+  .hero .eyebrow{font-size:13px; letter-spacing:.5em; color:var(--gold-soft); margin:0 0 18px; text-indent:.5em;}
+  .hero h1{font-family:"Shippori Mincho B1",serif; font-weight:800; margin:0;
+    font-size:clamp(40px,9vw,84px); letter-spacing:.06em; line-height:1.05;
+    text-shadow:0 2px 0 #0008;}
+  .hero h1 .en{display:block; font-size:clamp(13px,2.4vw,18px); letter-spacing:.42em;
+    color:var(--ink-soft); font-weight:500; margin-top:14px; text-indent:.42em;}
+  .hero .thesis{max-width:640px; margin:28px auto 0; font-size:clamp(15px,2.3vw,19px);
+    font-family:"Shippori Mincho B1",serif; color:var(--ink);}
+  .hero .thesis b.shu{color:var(--shu);} .hero .thesis b.ai{color:var(--gold-soft);}
+  .seal{position:absolute; top:30px; right:26px; width:74px; height:74px; transform:rotate(-6deg);
+    border:3px solid var(--shu); border-radius:10px; color:var(--shu);
+    display:flex; align-items:center; justify-content:center; opacity:.92;
+    box-shadow:inset 0 0 0 2px rgba(232,71,43,.25);}
+  .seal span{font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:40px; line-height:1;}
+  @media(max-width:560px){ .seal{width:54px;height:54px;top:18px;right:14px;} .seal span{font-size:28px;} }
+
+  /* ===== Nav ===== */
+  nav.toc{position:sticky; top:0; z-index:20; backdrop-filter:blur(8px);
+    background:rgba(19,18,26,.82); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  nav.toc ul{max-width:1080px; margin:0 auto; padding:10px 12px; list-style:none; display:flex;
+    flex-wrap:wrap; gap:6px 4px; justify-content:center;}
+  nav.toc a{display:inline-block; padding:5px 12px; font-size:13px; color:var(--ink-soft);
+    text-decoration:none; border:1px solid transparent; border-radius:20px; transition:.15s;}
+  nav.toc a:hover{color:var(--ink); border-color:var(--line); background:var(--washi);}
+
+  /* ===== Section ===== */
+  section{padding:46px 0 8px;}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin:0 0 22px; flex-wrap:wrap;}
+  .sec-head .kanji{font-family:"Shippori Mincho B1",serif; font-weight:800;
+    font-size:34px; color:var(--gold); line-height:1; padding-right:16px; border-right:2px solid var(--line);}
+  .sec-head h2{font-family:"Shippori Mincho B1",serif; font-weight:700; margin:0; font-size:24px; letter-spacing:.04em;}
+  .sec-head .en{margin-left:auto; font-size:12px; letter-spacing:.34em; color:var(--ink-dim);}
+
+  .panel{background:linear-gradient(180deg,var(--washi),var(--sumi2)); border:1px solid var(--line);
+    border-radius:var(--rad); padding:22px 22px; margin:0 0 16px;}
+  .panel p{margin:0 0 10px;} .panel p:last-child{margin-bottom:0;}
+  .lead{font-family:"Shippori Mincho B1",serif; font-size:17px;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media(max-width:720px){ .grid2{grid-template-columns:1fr;} }
+
+  .rulecard{background:var(--washi); border:1px solid var(--line); border-radius:var(--rad); padding:18px 18px;}
+  .rulecard h3{margin:0 0 8px; font-size:16px; font-family:"Shippori Mincho B1",serif; color:var(--gold-soft);
+    display:flex; align-items:center; gap:9px;}
+  .rulecard h3 .dot{width:9px; height:9px; border-radius:2px; transform:rotate(45deg); background:var(--gold); flex:none;}
+  .rulecard p{margin:0; font-size:14px; color:var(--ink-soft);}
+  .rulecard p b{color:var(--ink);}
+
+  /* tag chips */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 0;}
+  .chip{font-size:12.5px; padding:4px 11px; border-radius:18px; border:1px solid var(--line); color:var(--ink-soft);}
+  .chip b{color:var(--ink);}
+
+  /* tables */
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  thead th{font-family:"Shippori Mincho B1",serif; font-weight:700; text-align:left;
+    padding:9px 10px; color:var(--gold-soft); border-bottom:1px solid var(--line); white-space:nowrap; font-size:13px;}
+  tbody td{padding:10px 10px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  td.name{font-weight:700; color:var(--ink); white-space:nowrap; font-family:"Shippori Mincho B1",serif;}
+  td.num{font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink);}
+  td.eff{color:var(--ink-soft);}
+  .slotpill{display:inline-block; min-width:34px; text-align:center; padding:2px 8px; border-radius:6px;
+    font-size:12px; font-weight:700; border:1px solid var(--line); color:var(--ink);}
+  .s0{background:rgba(201,162,39,.16); border-color:rgba(201,162,39,.4);}   /* N 遠隔 */
+  .s1{background:rgba(79,139,224,.16); border-color:rgba(79,139,224,.4);}   /* ↑ 移動 */
+  .s2{background:rgba(232,71,43,.16); border-color:rgba(232,71,43,.4);}     /* ⇄ 近接 */
+  .s3{background:rgba(120,200,150,.14); border-color:rgba(120,200,150,.4);} /* ↓ 守/罠 */
+
+  /* ===== Character dossier ===== */
+  .dossier{--c:var(--gold); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+    margin:0 0 22px; background:var(--sumi2);}
+  .dossier .top{display:flex; align-items:center; gap:18px; padding:18px 22px;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,var(--washi)),var(--washi));
+    border-bottom:1px solid var(--line);}
+  .badge{width:54px; height:54px; border-radius:12px; flex:none; display:flex; align-items:center; justify-content:center;
+    font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:26px; color:#10101a;
+    background:var(--c); box-shadow:0 2px 0 #0006;}
+  .dossier .top .nm{font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:23px; margin:0; line-height:1.2;}
+  .dossier .top .nm small{font-weight:500; font-size:13px; color:var(--ink-soft); margin-left:10px;}
+  .dossier .top .tag{margin:2px 0 0; font-size:13px; color:var(--ink-soft);}
+  .dossier .top .alias{margin-left:auto; text-align:right; font-size:12px; color:var(--ink-dim); white-space:nowrap;}
+  .dossier .top .alias b{color:var(--c); font-family:"Shippori Mincho B1",serif; font-size:15px;}
+  .dossier .body{padding:6px 18px 18px;}
+  .blocklabel{font-family:"Shippori Mincho B1",serif; font-size:14px; color:var(--gold-soft);
+    margin:18px 0 6px; letter-spacing:.06em; display:flex; align-items:center; gap:8px;}
+  .blocklabel::before{content:""; width:14px; height:2px; background:var(--c);}
+
+  .dgrid{display:grid; grid-template-columns:150px 1fr; gap:18px; align-items:start;}
+  @media(max-width:640px){ .dgrid{grid-template-columns:1fr;} }
+
+  /* slot cross */
+  .cross{display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,auto);
+    gap:6px; margin-top:24px;}
+  .cross .cell{min-height:38px; border:1px solid var(--line); border-radius:8px; padding:5px 4px;
+    font-size:11px; text-align:center; display:flex; flex-direction:column; justify-content:center; gap:1px;
+    background:var(--washi); color:var(--ink-soft); line-height:1.25;}
+  .cross .cell .dir{font-family:"Shippori Mincho B1",serif; font-weight:700; font-size:13px; color:var(--ink);}
+  .cross .cell.w{color:var(--ink);}
+  .cross .up{grid-column:2; grid-row:1;} .cross .ce{grid-column:2; grid-row:2;}
+  .cross .lr{grid-column:3; grid-row:2;} .cross .dn{grid-column:2; grid-row:3;}
+  .cross .empty{visibility:hidden;}
+  .crosscap{font-size:11px; color:var(--ink-dim); text-align:center; margin-top:6px;}
+
+  .superrow td.name{color:var(--c);}
+  .ki{color:var(--gold-soft); font-weight:700; font-variant-numeric:tabular-nums;}
+
+  /* damage tiers */
+  .tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media(max-width:640px){ .tiers{grid-template-columns:1fr;} }
+  .tier{border:1px solid var(--line); border-radius:var(--rad); padding:16px; background:var(--washi); text-align:center;}
+  .tier .lvl{font-family:"Shippori Mincho B1",serif; font-size:30px; font-weight:800; line-height:1;}
+  .tier .rng{font-variant-numeric:tabular-nums; color:var(--gold-soft); margin:8px 0 6px; font-size:15px;}
+  .tier .ex{font-size:12.5px; color:var(--ink-soft);}
+  .tier.sm .lvl{color:var(--ink);} .tier.md .lvl{color:var(--gold);} .tier.lg .lvl{color:var(--shu);}
+
+  /* key controls */
+  .keys{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px;}
+  .keyrow{display:flex; align-items:center; gap:11px; background:var(--washi); border:1px solid var(--line);
+    border-radius:10px; padding:9px 12px;}
+  .keycap{font-family:"Shippori Mincho B1",serif; font-weight:700; min-width:46px; text-align:center;
+    padding:3px 8px; border-radius:6px; background:#0c0b12; border:1px solid var(--line); color:var(--gold-soft); font-size:13px;}
+  .keydesc{font-size:13px; color:var(--ink-soft);}
+
+  .note{font-size:12.5px; color:var(--ink-dim); margin-top:10px;}
+
+  /* loadout steps */
+  .steps{counter-reset:st; display:grid; gap:12px;}
+  .step{position:relative; background:var(--washi); border:1px solid var(--line); border-radius:var(--rad); padding:15px 18px 15px 58px;}
+  .step::before{counter-increment:st; content:counter(st); position:absolute; left:14px; top:14px;
+    width:30px; height:30px; border-radius:8px; background:var(--gold); color:#10101a;
+    font-family:"Shippori Mincho B1",serif; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:16px;}
+  .step h3{margin:0 0 5px; font-size:15.5px; font-family:"Shippori Mincho B1",serif; color:var(--ink);}
+  .step p{margin:0; font-size:13.5px; color:var(--ink-soft);}
+  .step .hl{color:var(--gold-soft); font-weight:700;}
+  .qdemo{display:inline-flex; gap:6px; align-items:center; margin-top:9px; flex-wrap:wrap; font-size:12.5px;}
+  .qd{padding:3px 11px; border-radius:14px; border:1px solid var(--line);}
+  .qd.done{color:#8fd6a0; border-color:rgba(120,200,150,.4);}
+  .qd.cur{color:var(--gold-soft); border-color:rgba(201,162,39,.5); background:rgba(201,162,39,.12); font-weight:700;}
+  .qd.todo{color:var(--ink-dim);}
+  .qarrow{color:var(--ink-dim);}
+
+  footer{margin-top:40px; padding:28px 20px 50px; text-align:center; color:var(--ink-dim);
+    border-top:1px solid var(--line); font-size:12.5px;}
+  footer .mark{font-family:"Shippori Mincho B1",serif; color:var(--gold); font-size:16px; letter-spacing:.3em;}
+  a.top{color:var(--ink-dim); text-decoration:none; border-bottom:1px dotted var(--line-soft);}
+  @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="seal" aria-hidden="true"><span>掟</span></div>
+  <p class="eyebrow">TIME FIGHTER ／ FIELD MANUAL</p>
+  <h1 class="mincho">Time Battler 指南書<span class="en">RULES ・ CHARACTERS ・ ARSENAL</span></h1>
+  <p class="thesis">十秒ごとに<b class="shu">攻</b>と<b class="ai">守</b>が入れ替わる。<br>斬れるのは攻のみ、札を拾えるのは守のみ。</p>
+</header>
+
+<nav class="toc">
+  <ul>
+    <li><a href="#rules">戦いの掟</a></li>
+    <li><a href="#cards">札と装着</a></li>
+    <li><a href="#equip">札メニュー</a></li>
+    <li><a href="#magic">魔法</a></li>
+    <li><a href="#controls">操作</a></li>
+    <li><a href="#damage">威力の目安</a></li>
+    <li><a href="#chars">キャラ名鑑</a></li>
+    <li><a href="#tactics">戦術メモ</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+  <!-- RULES -->
+  <section id="rules">
+    <div class="sec-head"><span class="kanji mincho">掟</span><h2>戦いの掟</h2><span class="en">THE IRON RULE</span></div>
+    <div class="panel">
+      <p class="lead">この対戦の核は「攻守交代」。十秒ごとに攻撃ターンと防御ターンが入れ替わり、それぞれにできることが厳格に決まっている。</p>
+    </div>
+    <div class="grid2">
+      <div class="rulecard"><h3><span class="dot"></span>十秒で攻守交代</h3><p>ターンは<b>10秒</b>ごとに自動で入れ替わる。残り<b>5秒</b>でタイマーが赤く拍動し、画面の縁が脈打って交代を予告する。</p></div>
+      <div class="rulecard"><h3><span class="dot"></span>斬れるのは攻だけ</h3><p>相手のHPを削れるのは<b>攻撃ターンの側</b>のみ。守りの側は何をしても、どんな攻撃を当ててもダメージを与えられない。</p></div>
+      <div class="rulecard"><h3><span class="dot"></span>拾えるのは守だけ</h3><p>フィールドの伏せ札を拾えるのは<b>防御ターンの側</b>だけ。攻める側は札を拾えないので、殴ることに集中する。</p></div>
+      <div class="rulecard"><h3><span class="dot"></span>氣は止まると練れる</h3><p>地上で<b>立ち止まる</b>と氣ゲージが溜まる（毎秒+14、最大100）。札メニューを開いている間も練れる。氣は必殺の燃料。</p></div>
+      <div class="rulecard"><h3><span class="dot"></span>HPは100・先に0で勝ち</h3><p>双方の体力は<b>100</b>。先に相手のHPを<b>0</b>にした方が勝ち。落とし穴に落ちても大ダメージを負う。</p></div>
+      <div class="rulecard"><h3><span class="dot"></span>攻守で立ち回りが逆転</h3><p>攻めは接近して手数を、守りは距離と札集めを。同じ武器でも攻守で使い方がまるで変わるのが読み合いの妙。</p></div>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section id="cards">
+    <div class="sec-head"><span class="kanji mincho">札</span><h2>札と装着</h2><span class="en">CARDS &amp; LOADOUT</span></div>
+    <div class="panel">
+      <p>毎ターン、フィールドに<b>6枚</b>の伏せ札が舞い降りる（ターン切替ごとに新しく出し直される）。中身は拾うまで不明で、陣ごとの系統内訳だけが公開される。捨てられないので、拾う札は慎重に選ぶ。</p>
+      <div class="chips">
+        <span class="chip"><b>武</b> 武器 — キャラ固有の武器に変えてAスロットへ（出現率およそ44%）</span>
+        <span class="chip"><b>魔</b> 魔法 — 加速・鈍足・跳躍・ワープをBスロットへ（およそ44%）</span>
+        <span class="chip"><b>必</b> 必殺 — 固有の必殺を会得。以後は氣で何度でも（およそ12%）</span>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="rulecard"><h3><span class="dot"></span>スロットは十字の4つ</h3><p>武器は<b>中央 N ・ 上 ↑ ・ 横 ⇄ ・ 下 ↓</b>の4スロットに装着。方向キーを押しながら攻撃すると、その方向の武器が出る。各キャラ武器は<b>5種</b>あり、そのうち遠隔2種は<b>同じ中央(N)スロットを共用</b>する（同時に装着できるのは一方のみ。もう一方に替えるには札メニューで装着し直す。実時間に切り替えるボタンはない）。</p></div>
+      <div class="rulecard"><h3><span class="dot"></span>自動装着のあり / なし（武の札のみ）</h3><p>タイトルで選べる設定で、切り替わるのは<b>武の札の扱いだけ</b>。<b>あり（自動・初期設定）</b>は武の札を拾った瞬間、空き枠があれば自動で収まる（空きが無ければ手札へ）。<b>なし（手動）</b>は武の札を手札に貯め、札メニュー（E）から自分で装着。</p></div>
+    </div>
+    <div class="note">スロットの色分け：<span class="slotpill s0">N</span> 遠隔　<span class="slotpill s1">↑</span> 移動　<span class="slotpill s2">⇄</span> 近接　<span class="slotpill s3">↓</span> 守り・罠（以降の表でも同じ色を使用）</div>
+    <div class="panel" style="margin-top:6px;">
+      <p style="margin:0 0 6px;"><b style="color:var(--gold-soft)">魔の札</b>は、あり／なしどちらの設定でも、空きBスロットがあれば拾った瞬間に<b>自動で装着</b>される（設定の対象外）。</p>
+      <p style="margin:0;"><b style="color:var(--gold-soft)">必の札</b>は、「あり」の設定でも<b>自動装着されない</b>。会得する必殺は恒久的な選択のため、常に手札へ回り、札メニューで自分で選んで会得する。</p>
+    </div>
+  </section>
+
+  <!-- EQUIP MENU -->
+  <section id="equip">
+    <div class="sec-head"><span class="kanji mincho">整</span><h2>札メニューの操作</h2><span class="en">LOADOUT SCREEN</span></div>
+    <div class="panel"><p><b>E</b>キーで札メニューを開く。拾った札をスロットへ装着する画面で、開いている間も（停止中扱いで）<b>氣</b>が練れる。手札が多いほど装着に手間取るので、溜め込みは諸刃。</p></div>
+    <div class="steps">
+      <div class="step">
+        <h3>手札から札を選ぶ</h3>
+        <p>拾った札が手札に並ぶ。装着したい札を選択する。武の札・魔の札は<span class="hl">最大4枚までまとめて選択できる</span>（同じカテゴリのみ）——続けて選んでいき、もう一度同じ札を選ぶとその枚数で確定（4枚選ぶと自動で確定）。必の札は会得する必殺、魔の札は魔法をそのままスロットへ装着する。</p>
+      </div>
+      <div class="step">
+        <h3>各札をどの固有武器にするか決める</h3>
+        <p>まとめた枚数ぶん繰り返し、それぞれ「どの固有武器に変えるか」を選ぶ。画面上部に<span class="hl">「○/△枚目」と「選択済: …」</span>が出るので、いま何枚目を選んでいるか・すでに何を選んだかが分かる。一覧は横3×縦2の並びで、←→と↑↓で移動できる。</p>
+      </div>
+      <div class="step">
+        <h3>スロットへ装着（装着の順が見える）</h3>
+        <p>選んだ武器を十字スロット（中央N／上↑／横⇄／下↓）のどこに置くか決める。複数まとめた時は<span class="hl">「装着の順」キュー</span>が表示され、いまどれを装着しようとしているか一目で分かる：</p>
+        <div class="qdemo"><span class="qd done">✓ 手裏剣</span><span class="qarrow">→</span><span class="qd cur">▶ 忍者刀</span><span class="qarrow">→</span><span class="qd todo">まきびし</span></div>
+        <p style="margin-top:9px;"><b style="color:#8fd6a0">✓</b>＝装着済み／<b style="color:var(--gold-soft)">▶</b>＝いま装着する武器／無印＝これから。まとめて選んでも順番を見失わない。装着しようとしている武器の効果も下に表示される。</p>
+      </div>
+    </div>
+    <div class="note">操作：←→↑↓ 選択 ・ Space/F 決定 ・ E 戻る／閉じる。必殺・魔法も同じ流れでBスロットへ装着する。</div>
+  </section>
+
+  <!-- MAGIC -->
+  <section id="magic">
+    <div class="sec-head"><span class="kanji mincho">魔</span><h2>魔法（Bスロット）</h2><span class="en">MAGIC</span></div>
+    <div class="panel" style="padding:6px 22px;">
+      <table>
+        <thead><tr><th>魔法</th><th>効果</th></tr></thead>
+        <tbody id="magicBody"></tbody>
+      </table>
+    </div>
+    <div class="note">魔法はキャラ共通。魔の札から会得し、Bスロットに装着してD（またはA）キーで発動する。魔の札を拾った時の自動装着スロットは固定：<b>ワープ=N ／ 跳躍=↑ ／ 加速=⇄ ／ 鈍足=↓</b>（札メニューからは任意のBスロットへ装着し直せる）。</div>
+  </section>
+
+  <!-- CONTROLS -->
+  <section id="controls">
+    <div class="sec-head"><span class="kanji mincho">操</span><h2>操作方法</h2><span class="en">CONTROLS</span></div>
+    <div class="panel">
+      <div class="keys">
+        <div class="keyrow"><span class="keycap">← →</span><span class="keydesc">移動</span></div>
+        <div class="keyrow"><span class="keycap">Space</span><span class="keydesc">ジャンプ</span></div>
+        <div class="keyrow"><span class="keycap">↑</span><span class="keydesc">上方向（上スロット指定）</span></div>
+        <div class="keyrow"><span class="keycap">↓</span><span class="keydesc">下方向・足場から降りる</span></div>
+        <div class="keyrow"><span class="keycap">F</span><span class="keydesc">攻撃（武器）</span></div>
+        <div class="keyrow"><span class="keycap">D / A</span><span class="keydesc">魔法・必殺</span></div>
+        <div class="keyrow"><span class="keycap">E</span><span class="keydesc">札メニュー（装着）</span></div>
+        <div class="keyrow"><span class="keycap">Q</span><span class="keydesc">タイトルへ戻る</span></div>
+        <div class="keyrow"><span class="keycap">M</span><span class="keydesc">BGM切替</span></div>
+      </div>
+      <p class="note">方向キーを押しながら攻撃や魔法・必殺を出すと、その方向のスロットが発動する（火遁の術の最中は ↑↓ で噴射角度を調整）。</p>
+      <p class="note"><b>タッチ操作（スマホ）：</b>画面左の好きな位置に触れると仮想スティックが出現（移動＋方向）、右側に <b>攻／魔・必／跳／札</b> ボタン。スティックは<b>斜め4方向（右上・左上・右下・左下）はすべて横（⇄）扱い</b>、真上だけ↑・真下だけ↓。横画面推奨。</p>
+      <p class="note"><b>ゲームパッド対応：</b>左スティック／十字キーで移動・方向（斜め＝横のルールは同じ）。ボタンは位置で割当（標準マッピング）—— <b>右＝武器（攻撃）／下＝必殺・魔法／左＝ジャンプ／上＝札メニュー／Start＝タイトルへ戻る</b>。タイトル・キャラ選択・札メニューもパッドだけで操作できる（接続後に一度ボタンを押すと認識）。</p>
+    </div>
+  </section>
+
+  <!-- DAMAGE -->
+  <section id="damage">
+    <div class="sec-head"><span class="kanji mincho">威</span><h2>威力の目安</h2><span class="en">DAMAGE TIERS</span></div>
+    <div class="tiers">
+      <div class="tier sm"><div class="lvl mincho">小</div><div class="rng">2 – 5</div><div class="ex">通常武器の大半。手裏剣・忍者刀・まきびし・ロボット／舞姫の各武器 など</div></div>
+      <div class="tier md"><div class="lvl mincho">中</div><div class="rng">8 – 12</div><div class="ex">地雷(12)・跳弾後のハンドガン(8)・成長後のビーム(8)・ロケットパンチ/トランスフォーム接触(14=中の上)</div></div>
+      <div class="tier lg"><div class="lvl mincho">大</div><div class="rng">20 – 30</div><div class="ex">必殺級の直撃（火遁・ロケットランチャー大爆発・猫変身の爆発・スナイパー直撃・疾風一閃の大化 など）</div></div>
+    </div>
+    <div class="note">HPが100なので、小は削り、中は手痛い一撃、大はターンを決める一撃。攻撃ターンでしか通らない点に注意。</div>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section id="chars">
+    <div class="sec-head"><span class="kanji mincho">人</span><h2>キャラクター名鑑</h2><span class="en">FIGHTERS</span></div>
+    <div class="panel">
+      <p>5人の戦士はそれぞれ固有の武器5種・必殺3種を持つ。数値は <b>回数</b>＝1ターンに撃てる弾数の目安、<b>CD</b>＝発動後の硬直（秒）、<b>氣</b>＝必殺の消費。スロットは <span class="slotpill s0">N</span><span class="slotpill s1">↑</span><span class="slotpill s2">⇄</span><span class="slotpill s3">↓</span> で表記。</p>
+    </div>
+    <div id="charRoot"></div>
+  </section>
+
+  <!-- TACTICS -->
+  <section id="tactics">
+    <div class="sec-head"><span class="kanji mincho">策</span><h2>戦術メモ</h2><span class="en">FIELD NOTES</span></div>
+    <div class="grid2">
+      <div class="rulecard"><h3><span class="dot"></span>攻めは手数、守りは札</h3><p>攻撃ターンは接近して当てやすい近接・連射で削る。防御ターンは無理に手を出さず、距離を取りつつ伏せ札を集めて次の攻めを整える。</p></div>
+      <div class="rulecard"><h3><span class="dot"></span>氣を「止まって」貯める</h3><p>動き続けると氣は溜まらない。守りで距離を確保できたら、立ち止まる時間を作って必殺の氣を練る。</p></div>
+      <div class="rulecard"><h3><span class="dot"></span>遠隔2種を使い分ける</h3><p>遠隔2種は中央(N)スロットを共用し、装着できるのは一方のみ。場面に合う方（直進弾／設置・特殊弾）を選んで装着し直すことで幅が出る。</p></div>
+      <div class="rulecard"><h3><span class="dot"></span>必殺の重さを意識</h3><p>応急修理(100)やアイアンメイデン(80)は氣を全振りする大技。撃つタイミングを誤ると次の必殺が遠のく。</p></div>
+    </div>
+  </section>
+
+  <p style="text-align:center;margin:30px 0 0;"><a class="top" href="#">▲ 先頭へ戻る</a></p>
+</main>
+
+<footer>
+  <div class="mark mincho">時 ・ 攻 ・ 守</div>
+  <p>Time Battler 指南書 — 性能値はゲーム内データに基づく（攻守交代・10秒・氣14/秒・札6枚・HP100）。<br>調整により数値は変わることがあります。</p>
+</footer>
+
+<script>
+const SLOTS=[
+  {cls:"s0",dir:"N",jp:"遠隔"},
+  {cls:"s1",dir:"↑",jp:"移動"},
+  {cls:"s2",dir:"⇄",jp:"近接"},
+  {cls:"s3",dir:"↓",jp:"守/罠"}
+];
+const MAGIC=[
+  ["加速","6秒間、自分の移動が速くなる"],
+  ["鈍足","6秒間、相手を遅くする"],
+  ["跳躍","8秒間、ジャンプが高くなる。空中で使うと、その瞬間だけその場でもう一度ジャンプできる"],
+  ["ワープ","停止後、方向キーでその向きへ瞬間移動。方向を入れずDで旧式（攻め=背後／守り=遠方）。拘束も振り切る"]
+];
+const CHARS=[
+  { key:"ninja", c:"var(--shu)", badge:"忍", name:"忍者", role:"兵法：手数と迎撃の体術家",
+    player:"朱雀", enemy:"青嵐",
+    weapons:[
+      ["手裏剣",0,8,3,"0.50","扇状に3連投。近接で迎撃される"],
+      ["クナイ",0,6,4,"0.65","高速の一直線。迎撃されず壁も貫通"],
+      ["忍者刀",2,12,4,"0.30","近接連撃。3撃目は強打。弾を迎撃可"],
+      ["カギ爪ロープ",1,5,3,"0.95","壁に掛けて飛び移る移動技"],
+      ["まきびし",3,3,5,"0.80","背後に罠。踏むと2秒拘束"]
+    ],
+    supers:[
+      ["火遁の術",70,"3秒間の火炎放射。↑↓で角度調整"],
+      ["煙玉",50,"3秒間姿を消し、自由に空中移動"],
+      ["影分身の術",60,"このターン中、投擲が2連になる"]
+    ]},
+  { key:"soldier", c:"var(--ai)", badge:"軍", name:"軍人", role:"兵法：火器と設置の戦術家",
+    player:"軍人", enemy:"鉄牙",
+    weapons:[
+      ["ハンドガン",0,8,4,"0.50","直進弾。壁で相手へ跳ね返り威力増"],
+      ["マシンガン",0,12,2,"0.95","前方の照準内へ3連射。壁の向こうも"],
+      ["ナイフ",2,14,3,"0.30","短いダッシュ突き。連発可・迎撃可"],
+      ["ヘリコプター",1,2,0,"1.00","2秒間 空を高速移動。Fで真下へ手榴弾（最大3個・床か相手に当たると爆発し横へ吹き飛ばす／小）"],
+      ["地雷",3,3,12,"0.80","足元に設置。離れると起動し爆発（威力中）"]
+    ],
+    supers:[
+      ["ロケットランチャー",50,"追尾ミサイルを発射。3秒後に大爆発"],
+      ["ステルススーツ",60,"このターン、被弾3回に1回しか通らない"],
+      ["スナイパーショット",70,"5秒間照準と化す。Fで一撃大ダメージ"]
+    ]},
+  { key:"witch", c:"var(--murasaki)", badge:"魔", name:"魔女", role:"兵法：変則と反射の魔導士",
+    player:"魔女", enemy:"夜叉姫",
+    weapons:[
+      ["薬瓶",0,4,3,"0.70","前方へ投擲。命中で鈍足/停止/爆発/瞬足/跳躍/ワープのどれかが相手に（爆発のみ威力中）"],
+      ["魔法の本",0,12,3,"0.50","使う度 炎→氷→雷と巡る。炎=直進弾/氷=頭上から氷柱/雷=1マス先に拘束"],
+      ["魔法の杖",2,10,3,"0.42","杖を一閃。光が1マス先まで届く。近接迎撃可"],
+      ["ホウキ",1,3,0,"1.00","2秒間 上昇しつつ左右へ高速移動。天井まで上がるとホウキが光り、その時Fで真下へ急降下（命中で中・空中床を貫通）。搭乗中は他の攻撃不可"],
+      ["マント",3,1,0,"0.50","3秒間 遠隔武器を反射。当たった相手を大きく弾く。必殺には無効"]
+    ],
+    supers:[
+      ["猫変身",60,"5秒間 瞬足の猫に。Fで大爆発（相手大・自分中）。放置でも5秒後に自爆"],
+      ["怪力の薬",70,"このターン、素手が強烈な一撃（12）に（吹き飛ばし付き）。ただし当てるたびに自分も半分（6）の反動を負う。反動を払えないHPでは出せない"],
+      ["アイアンメイデン",80,"このターン敵の攻撃を完全無効。鈍足で移動可・跳躍不可。使用時に中ダメージ"]
+    ]},
+  { key:"robot", c:"var(--hagane)", badge:"鋼", name:"ロボット", role:"兵法：機巧と変形の機械兵",
+    player:"ロボット", enemy:"鉄人",
+    weapons:[
+      ["ビームサーベル",0,10,3,"0.50","振って縦長ビームを放つ。ゆっくり壁まで飛び、2秒で威力中に成長"],
+      ["キャッチアーム",0,6,3,"0.60","アームを伸ばし、当たった相手を自分側へ引き寄せる（小）"],
+      ["ダッシュレッグ",2,12,3,"0.32","前方へ短距離ダッシュ体当たり。当たると相手を後方へ吹き飛ばす（小）"],
+      ["ジェットブースター",1,3,0,"1.00","2秒間 上昇しつつ左右へ高速移動。飛行中Fで下方へ光弾"],
+      ["ビッグシールド",3,4,3,"0.50","1秒展開。攻めは隣接で近接／守りは正面の近接を軽減・遠隔を無効"]
+    ],
+    supers:[
+      ["ロケットパンチ",60,"両腕を発射し左右から挟み込むよう追尾（各 威力中）。腕が出ている間はダッシュレッグのみ"],
+      ["トランスフォーム",70,"車形態に。5秒間 瞬足で動き接触で威力中＋大吹き飛ばし。他攻撃不可・防御でも無敵でない"],
+      ["応急修理",100,"HPが半分まで回復。以後HPが自動で減り続ける"]
+    ]},
+  { key:"maihime", c:"var(--sakura)", badge:"舞", name:"舞姫", role:"兵法：間合いと押し引きの舞踏家",
+    player:"舞姫", enemy:"夜桜",
+    weapons:[
+      ["花笠",0,3,1,"0.90","花弁が体の周りを数秒 周回。触れた相手に小ダメージ（1）＋飛来弾を弾く"],
+      ["舞扇",0,6,4,"0.70","投げてUターン。行きは通常、帰りに当てると相手を自分側へ引き寄せる"],
+      ["鉄帯",2,6,5,"0.40","帯の鞭。F一度目で振り上げ→約1.5秒で最大→二度目で振り下ろし（消費1）。満タンは中(8)。構え中は移動／跳躍／魔法のみ可"],
+      ["和傘",1,3,3,"1.00","ワープ式の突進。停止後8方向へ走り、接触で3段ヒット（各小）。3段目で大きく吹き飛ばす"],
+      ["跳ね鞠",3,4,4,"0.80","鞠が地面・壁で数回バウンド。もう一度Fで上へ跳ね上げ。空中で当てるとその高さに静止して吊るす（約3秒）／接地中に当てた時は約2秒"]
+    ],
+    supers:[
+      ["花嵐",60,"発動した高さ側（画面の上半分／下半分）に5秒の強風。相手を前方へ押し流し＋小ダメージ持続。反対側へ退避で回避可"],
+      ["疾風一閃",70,"画面を横切る貫通ダッシュ斬り。一定距離（約260px）走って当てると大、近距離は中。D長押しで空中を走れる"],
+      ["花筏",50,"地面に花の絨毯を設置。そのターン、範囲内の相手を鈍足＋周期的に小ダメージ"]
+    ]}
+];
+
+function slotPill(i){ const s=SLOTS[i]; return `<span class="slotpill ${s.cls}">${s.dir}</span>`; }
+
+// magic table
+document.getElementById("magicBody").innerHTML = MAGIC.map(
+  m=>`<tr><td class="name">${m[0]}</td><td class="eff">${m[1]}</td></tr>`
+).join("");
+
+// character dossiers
+document.getElementById("charRoot").innerHTML = CHARS.map(ch=>{
+  // slot cross: find weapon names per slot (N may hold two)
+  const bySlot=[[],[],[],[]];
+  ch.weapons.forEach(w=>bySlot[w[1]].push(w[0]));
+  const cell=(i,pos)=>`<div class="cell ${pos} w"><span class="dir">${SLOTS[i].dir}</span>${bySlot[i].map(n=>`<span>${n}</span>`).join("")}</div>`;
+  const cross=`
+    <div class="cross">
+      ${cell(1,"up")}
+      ${cell(0,"ce")}
+      ${cell(2,"lr")}
+      ${cell(3,"dn")}
+    </div>
+    <div class="crosscap">スロット配置（遠隔2種は中央Nを共用＝装着は一方のみ）</div>`;
+
+  const wrows=ch.weapons.map(w=>`<tr>
+      <td class="name">${w[0]}</td>
+      <td>${slotPill(w[1])}</td>
+      <td class="num">${w[2]}</td>
+      <td class="num">${w[3]===0?"—":w[3]}</td>
+      <td class="num">${w[4]}</td>
+      <td class="eff">${w[5]}</td>
+    </tr>`).join("");
+
+  const srows=ch.supers.map(s=>`<tr class="superrow">
+      <td class="name">${s[0]}</td>
+      <td class="num"><span class="ki">氣${s[1]}</span></td>
+      <td class="eff">${s[2]}</td>
+    </tr>`).join("");
+
+  return `<article class="dossier" style="--c:${ch.c}">
+    <div class="top">
+      <div class="badge">${ch.badge}</div>
+      <div>
+        <p class="nm mincho">${ch.name}</p>
+        <p class="tag">${ch.role}</p>
+      </div>
+      <div class="alias">操作側 <b>${ch.player}</b><br>相手側 <b>${ch.enemy}</b></div>
+    </div>
+    <div class="body">
+      <div class="dgrid">
+        <div>${cross}</div>
+        <div>
+          <div class="blocklabel">武器 — ARSENAL</div>
+          <table>
+            <thead><tr><th>武器</th><th>枠</th><th>回数</th><th>威力</th><th>CD</th><th>効果</th></tr></thead>
+            <tbody>${wrows}</tbody>
+          </table>
+        </div>
+      </div>
+      <div class="blocklabel">必殺 — SPECIAL（氣を消費）</div>
+      <table>
+        <thead><tr><th>必殺</th><th>氣</th><th>効果</th></tr></thead>
+        <tbody>${srows}</tbody>
+      </table>
+    </div>
+  </article>`;
+}).join("");
+</script>
+</body>
+</html>
